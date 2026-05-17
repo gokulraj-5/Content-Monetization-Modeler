@@ -1,0 +1,36 @@
+# Python cache
+__pycache__
+.pyc
+.pyo
+.pyd
+__pycache__/
+*.pyc
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Virtual environment
+venv
+.venv/
+
+.env
+env
+
+# VS Code settings
+.vscode
+
+# Streamlit cache
+.streamlit
+
+# Model files
+.pkl
+
+# System files
+.DS_Store
+Thumbs.db
+
+# CSV outputs (optional)
+.csv
+
+# Logs
+.log
