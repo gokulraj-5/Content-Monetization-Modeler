@@ -157,7 +157,66 @@ if st.button("Predict Revenue"):
 
     prediction = model.predict(input_df)
 
+    predicted_usd = prediction[0]
+
+    # Currency conversion mapping
+
+    currency_data = {
+
+        "USA": {
+            "symbol": "$",
+            "rate": 1,
+            "currency": "USD"
+        },
+
+        "India": {
+            "symbol": "₹",
+            "rate": 83,
+            "currency": "INR"
+        },
+
+        "UK": {
+            "symbol": "£",
+            "rate": 0.79,
+            "currency": "GBP"
+        },
+
+        "Canada": {
+            "symbol": "C$",
+            "rate": 1.36,
+            "currency": "CAD"
+        }
+
+    }
+
+    # Get selected country currency
+
+    selected_currency = currency_data.get(
+        country,
+        {
+            "symbol": "$",
+            "rate": 1,
+            "currency": "USD"
+        }
+    )
+
+    # Convert value
+
+    converted_value = (
+        predicted_usd *
+        selected_currency["rate"]
+    )
+
+    # Display output
+
     st.success(
+
         f"Predicted Revenue: "
-        f"${prediction[0]:.2f}"
+
+        f"{selected_currency['symbol']}"
+
+        f"{converted_value:,.2f} "
+
+        f"{selected_currency['currency']}"
+
     )
